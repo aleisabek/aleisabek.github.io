@@ -23,28 +23,42 @@
 <!-- the watermark font is decorative: fetch only the seven letters it draws -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&display=swap&text=%D8%B9%D9%84%D9%8A%20%D8%B3%D8%A7%D8%A8%D9%83">
 <style>
-  /* One deliberate look for every visitor: near-black console, amber signal */
+  /* Palette: four source colours (base 60%, second base 30%, main accent, sparkle).
+     Everything else is mixed from them, so no extra hex values are invented. */
   :root {
-    --bg: #0b0b0c;
-    --paper: #141416;
+    --bg: #0b0b0c;          /* base, 60% */
+    --paper: #141416;       /* second base, 30% */
+    --accent: #f2b84b;      /* main accent: the current item, the call to action */
+    --accent2: #7fd18b;     /* sparkle: status and highlights only */
     --ink: #ececee;
-    --muted: #a1a1a8;
-    --line: #232326;
-    --rule: #303035;
-    --accent: #f2b84b;
-    --accent-ink: #f6c76c;
-    --accent-soft: #2e2410;
-    --ok: #7fd18b;
-    --ok-soft: #14291a;
-    --wm: #ececee1c;
-    --term-bg: #070708;
-    --term-ink: #dcdce0;
-    --term-dim: #8a8a92;
-    --term-accent: #f2b84b;
-    --term-ok: #7fd18b;
+    --muted: color-mix(in oklab, var(--ink) 66%, var(--bg));
+    --line: color-mix(in oklab, var(--ink) 9%, transparent);
+    --rule: color-mix(in oklab, var(--ink) 15%, transparent);
+    --raise: color-mix(in oklab, var(--paper) 88%, var(--ink));
+    --accent-ink: color-mix(in oklab, var(--accent) 88%, white);
+    --accent-soft: color-mix(in oklab, var(--accent) 14%, transparent);
+    --ok: color-mix(in oklab, var(--accent2) 85%, white);
+    --ok-soft: color-mix(in oklab, var(--accent2) 16%, transparent);
+    --wm: color-mix(in oklab, var(--ink) 11%, transparent);
+    --term-bg: color-mix(in oklab, var(--bg) 80%, black);
+    --term-ink: var(--ink);
+    --term-dim: var(--muted);
+    --term-accent: var(--accent);
+    --term-ok: var(--ok);
     --rail-h: 52px;
     color-scheme: dark;
   }
+  /* SAMPLER (remove once Alei picks): the six Coolors options, exact hexes from the palette file */
+  :root[data-palette="1"] { --bg: #183446; --paper: #022F40; --accent: #E98A15; --accent2: #38AECC; --ink: #ffffff; }
+  :root[data-palette="2"] { --bg: #211830; --paper: #221A1A; --accent: #FDCA40; --accent2: #3D52D5; --ink: #ffffff; }
+  :root[data-palette="3"] { --bg: #0C2638; --paper: #084C61; --accent: #FFD046; --accent2: #8B2635; --ink: #ffffff; }
+  :root[data-palette="4"] { --bg: #111615; --paper: #14591D; --accent: #4ECDC4; --accent2: #FFBF46; --ink: #ffffff; }
+  /* Nebula Plum: the file says plum for large areas only, so the page sits on the midnight blue */
+  :root[data-palette="5"] { --bg: #283845; --paper: #914D76; --accent: #FF006E; --accent2: #FFBC42; --ink: #ffffff; }
+  :root[data-palette="6"] { --bg: #202C39; --paper: #260F26; --accent: #0CCE6B; --accent2: #41BBD9; --ink: #ffffff; }
+  .sampler { position: fixed; z-index: 40; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: calc(100vw - 24px); padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); font: 500 12px "IBM Plex Mono", monospace; color: var(--muted); }
+  .sampler button { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 3px 8px; cursor: pointer; }
+  .sampler button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: calc(var(--rail-h) + 12px); }
@@ -82,7 +96,7 @@
   .hero { position: relative; overflow: hidden; padding-block: 72px 56px; }
   .hero::before {
     content: ""; position: absolute; inset: -40% -20% auto auto; width: 70%; height: 120%; pointer-events: none;
-    background: radial-gradient(closest-side, #f2b84b14, transparent 70%);
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--accent) 9%, transparent), transparent 70%);
   }
   .watermark {
     position: absolute; right: 0; top: -6px; pointer-events: none; user-select: none;
@@ -92,7 +106,7 @@
   }
   @supports ((-webkit-background-clip: text) or (background-clip: text)) {
     .watermark {
-      background: linear-gradient(105deg, #ececee12 15%, #ececee24 45%, #f2b84b2e 75%, #f2b84b14 100%);
+      background: linear-gradient(105deg in oklab, color-mix(in oklab, var(--ink) 7%, transparent) 15%, color-mix(in oklab, var(--ink) 14%, transparent) 45%, color-mix(in oklab, var(--accent) 20%, transparent) 75%, color-mix(in oklab, var(--accent2) 10%, transparent) 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
   }
@@ -115,20 +129,78 @@
   .pill { display: inline-flex; align-items: center; gap: 6px; }
   .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
 
-  /* The loop, told up front: four beats, each a door into its case */
-  .route { position: relative; list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--paper); counter-reset: r; }
-  .route li { counter-increment: r; border-right: 1px solid var(--line); }
-  .route li:last-child { border-right: 0; }
-  .route a { display: block; height: 100%; padding: 12px 14px; color: inherit; text-decoration: none; transition: background-color .15s; }
-  .route a:hover { background: var(--accent-soft); }
-  .route .k { display: block; font: 600 12px "IBM Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
-  .route .k::before { content: "0" counter(r) " "; color: var(--muted); }
-  .route .n { display: block; font-weight: 600; font-size: 15px; line-height: 1.35; }
-  @media (max-width: 640px) {
-    .route { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .route li:nth-child(2) { border-right: 0; }
-    .route li:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  /* The opening deal: four case previews start as a tilted deck and unfold into a grid as you scroll.
+     Every preview carries the key facts; the full case is one click away. */
+  .stage { border-top: 1px solid var(--line); padding-block: 48px 56px; }
+  .stage-head { margin-bottom: 20px; }
+  .label { font: 500 12px "IBM Plex Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; }
+  .stage-head h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.015em; }
+  .stage-head p { margin: 0; color: var(--muted); max-width: 64ch; }
+  .deck { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 760px) { .deck { grid-template-columns: minmax(0, 1fr); } }
+  .pv {
+    position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+    padding: 14px 16px 16px; border: 1px solid var(--rule); border-radius: 12px;
+    background: linear-gradient(180deg in oklab, var(--raise), var(--paper) 40%);
+    box-shadow: 0 1px 0 color-mix(in oklab, var(--ink) 6%, transparent) inset, 0 10px 30px -12px color-mix(in oklab, black 70%, transparent), 0 2px 6px -2px color-mix(in oklab, black 50%, transparent);
+    transition: border-color .15s;
   }
+  .pv:hover, .pv:focus-within { border-color: color-mix(in oklab, var(--accent) 60%, transparent); }
+  .pv-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 600 12px "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+  .pv-top .k { color: var(--accent-ink); }
+  .pv-top .k b { color: var(--muted); font-weight: 600; margin-right: 6px; }
+  .pv h3 { margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -0.01em; }
+  .pv-facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .pv-facts li { position: relative; padding-left: 14px; }
+  .pv-facts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 1px; background: var(--accent); }
+  .pv-facts b { color: var(--ink); font-weight: 600; }
+  .pv-open { margin-top: auto; align-self: flex-start; font: 600 13px "IBM Plex Mono", monospace; letter-spacing: .04em; color: var(--accent-ink); text-decoration: none; padding: 2px 0; }
+  .pv-open:hover { text-decoration: underline; }
+  .pv-open::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }   /* the whole card is the click target */
+  .pv-open:focus-visible { outline: none; }
+  .pv-open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* the mini visuals: drawn in HTML from facts already on this page, not screenshots */
+  .vis { position: relative; border: 1px solid var(--line); border-radius: 6px; background: var(--term-bg); padding: 10px 12px; font: 400 12.5px/1.55 "IBM Plex Mono", ui-monospace, Consolas, monospace; color: var(--muted); overflow: hidden; }
+  .vis .p { color: var(--accent-ink); }
+  .vis .y { color: var(--ok); }
+  .vis .n { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--accent) 70%, transparent); }
+  .vis .row { display: flex; justify-content: space-between; gap: 10px; }
+  .vis .row + .row { border-top: 1px dashed var(--line); }
+  .vis .row span:last-child { color: var(--ink); text-align: right; }
+  .vis .url { display: flex; align-items: center; gap: 8px; margin: -10px -12px 8px; padding: 6px 12px; border-bottom: 1px solid var(--line); }
+  .vis .url i { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); }
+  .vis .url span { margin-left: 4px; }
+  .vis .nav { display: flex; gap: 14px; color: var(--ink); }
+  .vis .nav[dir="rtl"] { font-family: "IBM Plex Sans", "Segoe UI", Tahoma, sans-serif; font-size: 13px; }
+  .vis .flow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .vis .flow span { padding: 1px 7px; border: 1px solid var(--rule); border-radius: 999px; }
+  .vis .flow span:last-child { border-color: color-mix(in oklab, var(--accent2) 60%, transparent); color: var(--ok); }
+  .vis .lane { display: grid; grid-template-columns: 9ch minmax(0, 1fr); align-items: center; gap: 8px; }
+  .vis .lane + .lane { margin-top: 6px; }
+  .vis .cars { display: flex; gap: 4px; }
+  .vis .cars i { flex: 1; height: 10px; border-radius: 2px; background: color-mix(in oklab, var(--ink) 14%, transparent); }
+  .vis .cars i.on { background: var(--accent); }
+
+  /* 3D only where there is room, motion is welcome and the browser can tie it to scroll */
+  @media (min-width: 900px) and (min-height: 820px) and (prefers-reduced-motion: no-preference) {
+    @supports (view-timeline-name: --a) and (animation-timeline: view()) {
+      .stage { height: 230vh; padding: 0; view-timeline-name: --stage; }
+      .stage-pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+      .deck { perspective: 1600px; perspective-origin: 50% 40%; }
+      .pv { animation: linear both; animation-timeline: --stage; animation-range: contain 0% contain 60%; will-change: transform; }
+      .pv:nth-child(1) { animation-name: deal1; }
+      .pv:nth-child(2) { animation-name: deal2; }
+      .pv:nth-child(3) { animation-name: deal3; }
+      .pv:nth-child(4) { animation-name: deal4; }
+      .stage-head p { animation: rise linear both; animation-timeline: --stage; animation-range: contain 35% contain 60%; }
+    }
+  }
+  /* each card starts in the middle of the deck, tipped back in 3D, and settles into its square */
+  @keyframes deal1 { from { transform: translate(calc(50% + 8px), calc(50% + 8px)) rotateX(54deg) rotateZ(-14deg) translateZ(0); } }
+  @keyframes deal2 { from { transform: translate(calc(-50% - 8px), calc(50% + 8px)) rotateX(54deg) rotateZ(-14deg) translateZ(34px); } }
+  @keyframes deal3 { from { transform: translate(calc(50% + 8px), calc(-50% - 8px)) rotateX(54deg) rotateZ(-14deg) translateZ(68px); } }
+  @keyframes deal4 { from { transform: translate(calc(-50% - 8px), calc(-50% - 8px)) rotateX(54deg) rotateZ(-14deg) translateZ(102px); } }
 
   .actions { position: relative; display: flex; flex-wrap: wrap; gap: 12px; }
   .btn {
@@ -164,7 +236,7 @@
   .chapter + .chapter { border-top: 1px solid var(--line); }
 
   /* Case file: one big word, then the evidence */
-  .beat { margin: 0 0 4px; font: 600 clamp(44px, 9vw, 96px)/0.95 "IBM Plex Mono", monospace; letter-spacing: -0.04em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px #5c5c64; }
+  .beat { margin: 0 0 4px; font: 600 clamp(44px, 9vw, 96px)/0.95 "IBM Plex Mono", monospace; letter-spacing: -0.04em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, var(--ink) 32%, var(--bg)); }
   .beat b { color: var(--accent-ink); -webkit-text-stroke: 0; font-weight: 600; }
   .case { position: relative; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; }
   .case::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 6px 6px 0 0; background: linear-gradient(90deg, var(--accent), transparent 60%); }
@@ -216,6 +288,9 @@
   .tally { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .tally li { font: 500 13px "IBM Plex Mono", monospace; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted); }
   .tally li b { color: var(--accent-ink); font-weight: 600; }
+  .contact h2 { position: relative; }
+  .burst { position: absolute; left: 1.1em; top: 55%; width: 0; height: 0; pointer-events: none; }
+  .burst i { position: absolute; left: 0; top: 0; border-radius: 50%; }
   .back { display: inline-block; margin-top: 28px; font: 500 13px "IBM Plex Mono", monospace; color: var(--muted); }
 
   footer { border-top: 1px solid var(--line); padding-block: 20px 28px; font: 400 13px "IBM Plex Mono", monospace; color: var(--muted); }
@@ -242,6 +317,7 @@
     .term, .term-btn, .watermark, .hero::before, .eyebrow, .rail, .handoff, .skip, .back { display: none; }
     .beat { color: #8a5a00; -webkit-text-stroke: 0; font-size: 28px; }
     .case { break-inside: auto; }
+    .stage { height: auto; } .stage-pin { position: static; height: auto; } .pv { animation: none; box-shadow: none; break-inside: avoid; } .sampler { display: none; }
   }
 
   /* Terminal */
@@ -264,6 +340,9 @@
   .term-in label { color: var(--term-ok); white-space: nowrap; }
   .term-in input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--term-ink); font: inherit; font-size: max(16px, 1em); caret-color: var(--term-accent); }
 </style>
+<script>/* SAMPLER (remove once Alei picks): ?palette=1..6 recolours the page before it paints */
+try { var pp = new URLSearchParams(location.search).get('palette'); if (/^[1-6]$/.test(pp)) document.documentElement.dataset.palette = pp; } catch (e) {}
+</script>
 </head>
 <body>
 <a class="skip" href="#build">Skip to the case files</a>
@@ -294,12 +373,6 @@
       <div class="field"><dt>Location</dt><dd>Katy / Houston, TX</dd></div>
       <div class="field"><dt>Exam</dt><dd>CompTIA Security+ (SY0-801), Jan 2027</dd></div>
     </dl>
-    <ol class="route" aria-label="The four case files">
-      <li><a href="#build"><span class="k">Build</span><span class="n">SkillQuest study and lab app</span></a></li>
-      <li><a href="#ship"><span class="k">Ship</span><span class="n">Bilingual nonprofit website</span></a></li>
-      <li><a href="#prove"><span class="k">Prove</span><span class="n">Trading research lab</span></a></li>
-      <li><a href="#operate"><span class="k">Operate</span><span class="n">Port garage operations</span></a></li>
-    </ol>
     <div class="actions">
       <a class="btn primary" href="#build">Start at 01: Build</a>
       <a class="btn" href="https://www.linkedin.com/in/aleisabek">Message me on LinkedIn</a>
@@ -310,6 +383,84 @@
       <div><span class="tk">Code</span>Python · JavaScript / TypeScript · React · SQL · Git · automated testing</div>
     </div>
   </div>
+
+  <section class="stage" aria-labelledby="stage-h">
+    <div class="stage-pin">
+      <div class="wrap">
+        <div class="stage-head">
+          <p class="label">At a glance</p>
+          <h2 id="stage-h">Four case files, one loop</h2>
+          <p>Each card holds the key facts. Open one for the full file: what the problem was, what I built and what came of it.</p>
+        </div>
+        <div class="deck">
+          <article class="pv">
+            <div class="pv-top"><span class="k"><b>01</b>Build</span><span class="st live">ACTIVE</span></div>
+            <h3>SkillQuest: security study and lab app</h3>
+            <div class="vis" aria-label="Illustration of a lab check">
+              <div><span class="p">$</span> lab check ssh-hardening</div>
+              <div><span class="y">✓</span> password login closed</div>
+              <div><span class="y">✓</span> service still running</div>
+              <div><span class="n">✗ over-restrictive fix</span> rejected</div>
+            </div>
+            <ul class="pv-facts">
+              <li><b>Labs graded on the result</b>: secure and still working</li>
+              <li><b>Spaced repetition</b>, generated questions that can't be memorized</li>
+              <li><b>React 19 · TypeScript</b>, offline single file, two-device sync</li>
+            </ul>
+            <a class="pv-open" href="#build">Open case 01 →</a>
+          </article>
+          <article class="pv">
+            <div class="pv-top"><span class="k"><b>02</b>Ship</span><span class="st ok">LIVE</span></div>
+            <h3>Bilingual nonprofit website</h3>
+            <div class="vis" aria-label="Illustration of the bilingual site and its translation workflow">
+              <div class="url"><i></i><i></i><i></i><span>acchouston.org</span></div>
+              <div class="nav" lang="en"><span>Home</span><span>About</span><span>Committee</span></div>
+              <div class="nav" lang="ar" dir="rtl"><span>الرئيسية</span><span>من نحن</span><span>اللجنة</span></div>
+              <div class="flow"><span>EN content</span><span>AR draft</span><span>human approved</span></div>
+            </div>
+            <ul class="pv-facts">
+              <li><b>4 merged pull requests</b>, live in English and Arabic</li>
+              <li><b>Accessible navigation</b>: keyboard and screen readers</li>
+              <li><b>Machine translations stay drafts</b> until a person approves</li>
+            </ul>
+            <a class="pv-open" href="#ship">Open case 02 →</a>
+          </article>
+          <article class="pv">
+            <div class="pv-top"><span class="k"><b>03</b>Prove</span><span class="st ok">COMPLETE</span></div>
+            <h3>Trading strategy research lab</h3>
+            <div class="vis" aria-label="Summary of test results">
+              <div class="row"><span>breakout strategy</span><span>trailed buy-and-hold · retired</span></div>
+              <div class="row"><span>2 outside ideas</span><span>failed</span></div>
+              <div class="row"><span>futures model</span><span>wiped out, every scenario</span></div>
+              <div class="row"><span class="p">verdict</span><span class="p">no money risked</span></div>
+            </div>
+            <ul class="pv-facts">
+              <li><b>Rules fixed before results</b>, tested on unseen data</li>
+              <li><b>Offline, no API keys</b>, live trading blocked</li>
+              <li><b>Every decision logged</b> with a date and a reason</li>
+            </ul>
+            <a class="pv-open" href="#prove">Open case 03 →</a>
+          </article>
+          <article class="pv">
+            <div class="pv-top"><span class="k"><b>04</b>Operate</span><span class="st ok">2023–24</span></div>
+            <h3>Port garage operations</h3>
+            <div class="vis" aria-label="Illustration of a dispatch board">
+              <div class="lane"><span>from port</span><span class="cars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+              <div class="lane"><span>to port</span><span class="cars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+              <div class="row" style="margin-top:8px"><span>crew</span><span>4</span></div>
+              <div class="row"><span>vehicles / week</span><span>~50</span></div>
+            </div>
+            <ul class="pv-facts">
+              <li><b>Dispatched</b> a 4-person crew every day</li>
+              <li><b>Tracked</b> every arrival and departure</li>
+              <li><b>Same loop as a NOC queue</b>: triage, dispatch, track, hand off</li>
+            </ul>
+            <a class="pv-open" href="#operate">Open case 04 →</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <div class="walk">
     <nav class="rail" aria-label="Case walk">
@@ -554,7 +705,65 @@
 </script>
 <script>
 (function () {
-  var term = document.getElementById('term'), out = document.getElementById('termOut'),
+  /* Arriving at 05 Talk: one small burst, once. Feedback for finishing the walk, never ambient.
+     Skipped entirely when the visitor prefers reduced motion. */
+  var c = document.getElementById('contact');
+  if (!c || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var h = c.querySelector('h2'), done = false;
+  var io = new IntersectionObserver(function (es) {
+    if (done || !es[0].isIntersecting) return;
+    done = true; io.disconnect(); burst();
+  }, { threshold: 0.9 });
+  io.observe(h);
+  function burst() {
+    var cs = getComputedStyle(document.documentElement),
+        cols = [cs.getPropertyValue('--accent').trim(), cs.getPropertyValue('--accent2').trim()],
+        host = document.createElement('span');
+    host.className = 'burst'; host.setAttribute('aria-hidden', 'true'); h.appendChild(host);
+    for (var i = 0; i < 26; i++) {
+      var d = document.createElement('i'), s = 3 + Math.random() * 4,
+          a = Math.random() * Math.PI * 2, r = 50 + Math.random() * 110,
+          dx = Math.cos(a) * r, dy = Math.sin(a) * r * 0.7;
+      d.style.width = d.style.height = s + 'px'; d.style.background = cols[i % 3 === 0 ? 1 : 0];
+      host.appendChild(d);
+      d.animate([
+        { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+        { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(0)', opacity: 0 }
+      ], { duration: 650 + Math.random() * 350, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+    }
+    /* the tally of what was just walked through pops in step with the burst */
+    c.querySelectorAll('.tally li').forEach(function (li, n) {
+      li.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }],
+        { duration: 240, delay: 60 + n * 45, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+    });
+    setTimeout(function () { host.remove(); }, 1200);
+  }
+})();
+</script>
+<script>
+(function () {
+  /* SAMPLER (remove once Alei picks): add ?sample to the address to show the palette switcher */
+  var q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+  if (!q.has('sample')) return;
+  var names = ['Current', '1 Midnight Iridescence', '2 Royal Amethyst', '3 Obsidian Ember', '4 Abyssal Emerald', '5 Nebula Plum', '6 Aurora Dark'];
+  var bar = document.createElement('div'); bar.className = 'sampler'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Palette sampler');
+  bar.appendChild(document.createTextNode('palette '));
+  names.forEach(function (n, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+    b.setAttribute('aria-pressed', String((document.documentElement.dataset.palette || '0') === String(i)));
+    b.addEventListener('click', function () {
+      if (i) document.documentElement.dataset.palette = i; else delete document.documentElement.dataset.palette;
+      bar.querySelectorAll('button').forEach(function (x, k) { x.setAttribute('aria-pressed', String(k === i)); });
+    });
+    bar.appendChild(b);
+  });
+  document.body.appendChild(bar);
+})();
+</script>
+<script>
+(function () {
+  var term =document.getElementById('term'), out = document.getElementById('termOut'),
       input = document.getElementById('termIn'), btn = document.getElementById('openTerm'),
       closeBtn = document.getElementById('closeTerm'), opened = false;
 
