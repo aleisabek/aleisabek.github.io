@@ -4,14 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alei Sabek | Cybersecurity Portfolio</title>
-<meta name="description" content="Alei Sabek, cybersecurity student at the University of Houston–Downtown preparing for Security+. Security labs, a live bilingual nonprofit website, and operations experience. Seeking IT support, NOC and SOC roles in Houston.">
+<meta name="description" content="Alei Sabek, cybersecurity student at the University of Houston–Downtown preparing for CompTIA Security+ (SY0-801). Four case files: build, ship, prove, operate. Seeking IT support, NOC and SOC roles in Houston.">
+<link rel="canonical" href="https://aleisabek.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://aleisabek.github.io/">
 <meta property="og:title" content="Alei Sabek | Cybersecurity Portfolio">
-<meta property="og:description" content="Security labs, a live bilingual nonprofit website, and operations experience. Seeking IT support, NOC and SOC roles in Houston.">
+<meta property="og:description" content="Four case files: build, ship, prove, operate. Seeking IT support, NOC and SOC roles in Houston.">
+<meta property="og:image" content="https://aleisabek.github.io/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Alei Sabek, cybersecurity portfolio: build, ship, prove, operate">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310161f'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' fill='%23f2b84b'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Gulzar&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<!-- the watermark font is decorative: fetch only the seven letters it draws -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&display=swap&text=%D8%B9%D9%84%D9%8A%20%D8%B3%D8%A7%D8%A8%D9%83">
 <style>
   /* One deliberate look for every visitor: near-black console, amber signal */
   :root {
@@ -32,11 +42,12 @@
     --term-dim: #8a8a92;
     --term-accent: #f2b84b;
     --term-ok: #7fd18b;
+    --rail-h: 52px;
     color-scheme: dark;
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--rail-h) + 12px); }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font: 400 17px/1.65 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -49,6 +60,8 @@
     padding-left: max(20px, env(safe-area-inset-left, 0px));
     padding-right: max(20px, env(safe-area-inset-right, 0px));
   }
+  .skip { position: absolute; left: 12px; top: -48px; z-index: 30; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 6px; font-weight: 600; }
+  .skip:focus { top: 12px; }
 
   /* Top bar */
   .bar { border-bottom: 1px solid var(--line); }
@@ -63,6 +76,7 @@
     border: 1px solid var(--rule); border-radius: 6px; padding: 4px 10px; cursor: pointer;
   }
   .term-btn kbd { font: inherit; color: var(--accent-ink); }
+  @media (hover: none), (max-width: 560px) { .term-btn kbd { display: none; } }
 
   /* Hero: a soft amber glow and a typed prompt, nothing louder */
   .hero { position: relative; overflow: hidden; padding-block: 72px 56px; }
@@ -70,7 +84,6 @@
     content: ""; position: absolute; inset: -40% -20% auto auto; width: 70%; height: 120%; pointer-events: none;
     background: radial-gradient(closest-side, #f2b84b14, transparent 70%);
   }
-  /* The name in Nastaliq calligraphy: a faint ink-to-amber fill that settles in once on load */
   .watermark {
     position: absolute; right: 0; top: -6px; pointer-events: none; user-select: none;
     font-family: "Gulzar", "Noto Nastaliq Urdu", serif; font-weight: 400;
@@ -89,7 +102,7 @@
   .eyebrow .cur { display: inline-block; width: 8px; height: 15px; margin-left: 2px; vertical-align: -2px; background: var(--accent); animation: blink 1.1s steps(1) 4; }
   @keyframes blink { 50% { opacity: 0; } }
   .hero h1 { position: relative; font-size: clamp(42px, 7vw, 72px); line-height: 1.02; letter-spacing: -0.025em; margin: 0 0 18px; }
-  .hero .lead { position: relative; font-size: clamp(18px, 2.3vw, 21px); color: var(--muted); max-width: 58ch; margin: 0 0 28px; }
+  .hero .lead { position: relative; font-size: clamp(18px, 2.3vw, 21px); color: var(--muted); max-width: 58ch; margin: 0 0 28px; text-wrap: pretty; }
   .hero .lead strong { color: var(--ink); font-weight: 600; }
 
   .fields {
@@ -102,65 +115,75 @@
   .pill { display: inline-flex; align-items: center; gap: 6px; }
   .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
 
+  /* The loop, told up front: four beats, each a door into its case */
+  .route { position: relative; list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--paper); counter-reset: r; }
+  .route li { counter-increment: r; border-right: 1px solid var(--line); }
+  .route li:last-child { border-right: 0; }
+  .route a { display: block; height: 100%; padding: 12px 14px; color: inherit; text-decoration: none; transition: background-color .15s; }
+  .route a:hover { background: var(--accent-soft); }
+  .route .k { display: block; font: 600 12px "IBM Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
+  .route .k::before { content: "0" counter(r) " "; color: var(--muted); }
+  .route .n { display: block; font-weight: 600; font-size: 15px; line-height: 1.35; }
+  @media (max-width: 640px) {
+    .route { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .route li:nth-child(2) { border-right: 0; }
+    .route li:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  }
+
   .actions { position: relative; display: flex; flex-wrap: wrap; gap: 12px; }
   .btn {
     display: inline-flex; padding: 11px 18px; border-radius: 6px; font-weight: 600; text-decoration: none;
-    border: 1px solid var(--rule); color: var(--ink); background: var(--paper); transition: border-color .15s, background-color .15s;
+    border: 1px solid var(--rule); color: var(--ink); background: var(--paper);
+    transition: border-color .15s, background-color .15s, transform .12s cubic-bezier(.2,.8,.2,1);
   }
   .btn:hover { border-color: var(--accent); }
+  .btn:active { transform: scale(.97); }
   .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .btn.primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
 
-  /* Section headers */
-  section { border-top: 1px solid var(--line); padding-block: 48px; }
-  .label { font: 500 12px "IBM Plex Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; }
-  h2 { font-size: clamp(26px, 3.4vw, 32px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.015em; text-wrap: balance; }
-  .sub { color: var(--muted); margin: 0 0 24px; max-width: 62ch; }
+  .toolbox { position: relative; display: grid; gap: 8px; margin-top: 36px; padding-top: 20px; border-top: 1px dashed var(--rule); font-size: 15px; color: var(--muted); }
+  .toolbox .tk { display: inline-block; min-width: 84px; margin-right: 10px; font: 500 12px "IBM Plex Mono", monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); }
 
-  /* Case index */
-  .index { border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); overflow: hidden; }
-  .row {
-    position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center;
-    padding: 14px 16px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; transition: background .15s;
-  }
-  .row:last-child { border-bottom: 0; }
-  .row::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--accent); transform: scaleY(0); transition: transform .15s; }
-  a.row:hover { background: var(--accent-soft); }
-  a.row:hover::before, a.row:focus-visible::before { transform: scaleY(1); }
-  .row .id { font: 500 13px "IBM Plex Mono", monospace; color: var(--muted); }
-  .row .t { font-weight: 600; }
-  /* zero-width so the hidden arrow never wraps onto a line of its own */
-  .row .tt::after { content: " →"; content: " →" / ""; display: inline-block; width: 0; white-space: pre; color: var(--accent-ink); opacity: 0; transition: opacity .15s; }
-  a.row:hover .tt::after, a.row:focus-visible .tt::after { opacity: 1; }
-  a.row:focus-visible { outline-offset: -2px; background: var(--accent-soft); }
-  .row .d { display: block; font-size: 14px; color: var(--muted); font-weight: 400; }
-  .st { display: inline-flex; align-items: center; gap: 6px; font: 600 11px "IBM Plex Mono", monospace; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
-  .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-  .st.ok { color: var(--ok); background: var(--ok-soft); }
-  @media (max-width: 560px) {
-    .row { grid-template-columns: minmax(0, 1fr) auto; }
-    .row .id { grid-column: 1 / -1; }
-  }
+  /* The walk: a sticky rail that remembers where you have been */
+  .walk { border-top: 1px solid var(--line); }
+  .rail { position: sticky; top: 0; z-index: 10; background: color-mix(in oklab, var(--bg) 92%, transparent); border-bottom: 1px solid var(--line); backdrop-filter: none; }
+  .rail ol { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 1000px; height: var(--rail-h); }
+  .rail a { position: relative; display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 12px; color: var(--muted); text-decoration: none; font: 500 13px "IBM Plex Mono", monospace; letter-spacing: .06em; white-space: nowrap; overflow: hidden; }
+  .rail a:hover { color: var(--ink); }
+  .rail .num { color: var(--muted); }
+  .rail .word { text-transform: uppercase; }
+  /* the track under each step fills once that case has been read: progress as a state, not a bar */
+  .rail a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.16,1,.3,1); }
+  .rail a.seen::after { transform: scaleX(1); opacity: .45; }
+  .rail a[aria-current="step"] { color: var(--ink); }
+  .rail a[aria-current="step"] .num { color: var(--accent-ink); }
+  .rail a[aria-current="step"]::after { transform: scaleX(1); opacity: 1; }
+  @media (max-width: 560px) { .rail a { justify-content: center; padding: 0 4px; } .rail a::after { left: 6px; right: 6px; } .rail .word { display: none; } }
 
-  /* Case file */
-  .case { position: relative; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
-  .case::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--accent), transparent 60%); }
+  .chapter { padding-block: 56px 24px; }
+  .chapter + .chapter { border-top: 1px solid var(--line); }
+
+  /* Case file: one big word, then the evidence */
+  .beat { margin: 0 0 4px; font: 600 clamp(44px, 9vw, 96px)/0.95 "IBM Plex Mono", monospace; letter-spacing: -0.04em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px #5c5c64; }
+  .beat b { color: var(--accent-ink); -webkit-text-stroke: 0; font-weight: 600; }
+  .case { position: relative; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; }
+  .case::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 6px 6px 0 0; background: linear-gradient(90deg, var(--accent), transparent 60%); }
   .case-head {
     display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; align-items: baseline;
     padding: 18px 20px 16px; border-bottom: 1px solid var(--rule);
   }
   .case-head .mono { font-size: 13px; color: var(--muted); }
-  .case-head h3 { margin: 0; font-size: clamp(22px, 3vw, 28px); line-height: 1.2; }
-  .case-head h3 .no { font: 500 0.6em "IBM Plex Mono", monospace; color: var(--accent-ink); margin-right: 10px; vertical-align: 0.2em; }
-  .case-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); border-bottom: 1px solid var(--line); }
+  .case-head h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+  .case-head h2 .no { font: 500 0.6em "IBM Plex Mono", monospace; color: var(--accent-ink); margin-right: 10px; vertical-align: 0.2em; }
+  .case-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); border-bottom: 1px solid var(--line); margin: 0; }
   .case-body { display: grid; gap: 28px; padding: 24px 20px 28px; }
-  .block h4 { font: 600 12px "IBM Plex Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+  .block h3 { font: 600 12px "IBM Plex Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
   .block p { margin: 0 0 10px; max-width: 68ch; }
   .block p:last-child { margin-bottom: 0; }
   .decisions { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: d; }
   .decisions li { position: relative; padding-left: 44px; max-width: 72ch; counter-increment: d; }
   .decisions li::before {
-    content: "0" counter(d); position: absolute; left: 0; top: 2px; font: 600 13px "IBM Plex Mono", monospace;
+    content: "0" counter(d); position: absolute; left: 0; top: 2px; font: 600 13px "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums;
     color: var(--accent-ink); border: 1px solid var(--rule); border-radius: 3px; padding: 0 5px;
   }
   .decisions strong { display: block; }
@@ -173,25 +196,52 @@
   .results li + li { margin-top: 4px; }
   .credit { font-size: 15px; color: var(--muted); border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; }
 
-  .toolbox { position: relative; display: grid; gap: 8px; margin-top: 36px; padding-top: 20px; border-top: 1px dashed var(--rule); font-size: 15px; color: var(--muted); }
-  .toolbox .tk { display: inline-block; min-width: 84px; margin-right: 10px; font: 500 12px "IBM Plex Mono", monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); }
-  .case + .case { margin-top: 40px; }
-  .case { scroll-margin-top: 16px; }
+  .st { display: inline-flex; align-items: center; gap: 6px; font: 600 11px "IBM Plex Mono", monospace; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+  .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .st.ok { color: var(--ok); background: var(--ok-soft); }
+  .st.live { color: var(--accent-ink); background: var(--accent-soft); }
 
-  /* Cases fade in once as they scroll into view (only when JavaScript runs and motion is welcome) */
-  .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
-  .js .reveal.in { opacity: 1; transform: none; }
+  /* Every case hands the visitor to the next one: no dead ends */
+  .handoff { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; margin-top: 16px; padding: 16px 20px; border: 1px dashed var(--rule); border-radius: 6px; color: inherit; text-decoration: none; transition: border-color .15s, background-color .15s; }
+  .handoff:hover, .handoff:focus-visible { border-color: var(--accent); border-style: solid; background: var(--accent-soft); }
+  .handoff .why { color: var(--muted); font-size: 15px; }
+  .handoff .to { font: 600 13px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); }
+  .handoff .go { font: 600 20px "IBM Plex Mono", monospace; color: var(--accent-ink); transition: transform .2s cubic-bezier(.16,1,.3,1); }
+  .handoff:hover .go, .handoff:focus-visible .go { transform: translateX(4px); }
+
+  /* Contact is a destination at the end of the walk */
+  .contact { min-height: calc(100vh - var(--rail-h)); min-height: calc(100dvh - var(--rail-h)); }
+  .contact h2 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .contact .sub { color: var(--muted); margin: 0 0 24px; max-width: 62ch; }
+  .tally { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tally li { font: 500 13px "IBM Plex Mono", monospace; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted); }
+  .tally li b { color: var(--accent-ink); font-weight: 600; }
+  .back { display: inline-block; margin-top: 28px; font: 500 13px "IBM Plex Mono", monospace; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding-block: 20px 28px; font: 400 13px "IBM Plex Mono", monospace; color: var(--muted); }
+
+  /* Motion layer: the content is always in the page; scroll only adds the arrival.
+     Points rise in as each enters view, tied to scroll position, never to a timer. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .decisions li, .ev, .results li, .beat {
+        animation: rise linear both; animation-timeline: view(); animation-range: entry 10% entry 70%;
+      }
+    }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .js .reveal { opacity: 1; transform: none; transition: none; }
     .eyebrow .cur, .watermark { animation: none; }
-    .row, .row::before, .row .tt::after, .btn { transition: none; }
+    .btn, .route a, .rail a::after, .handoff, .handoff .go { transition: none; }
   }
 
   @media print {
-    :root { --bg: #fff; --paper: #fff; --ink: #111; --muted: #444; --accent-ink: #8a5a00; --line: #ccc; --rule: #bbb; --ok: #1d6b2a; --ok-soft: #fff; }
-    .js .reveal { opacity: 1; transform: none; }
-    .term, .term-btn, .watermark, .hero::before, .eyebrow { display: none; }
+    :root { --bg: #fff; --paper: #fff; --ink: #111; --muted: #444; --accent-ink: #8a5a00; --line: #ccc; --rule: #bbb; --ok: #1d6b2a; --ok-soft: #fff; --accent-soft: #fff; }
+    .term, .term-btn, .watermark, .hero::before, .eyebrow, .rail, .handoff, .skip, .back { display: none; }
+    .beat { color: #8a5a00; -webkit-text-stroke: 0; font-size: 28px; }
+    .case { break-inside: auto; }
   }
 
   /* Terminal */
@@ -212,244 +262,266 @@
   .term-out .dim { color: var(--term-dim); }
   .term-in { display: flex; gap: 8px; align-items: center; padding-block: 8px 12px; }
   .term-in label { color: var(--term-ok); white-space: nowrap; }
-  .term-in input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--term-ink); font: inherit; caret-color: var(--term-accent); }
+  .term-in input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--term-ink); font: inherit; font-size: max(16px, 1em); caret-color: var(--term-accent); }
 </style>
-<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<a class="skip" href="#build">Skip to the case files</a>
 
 <header class="bar">
   <div class="wrap">
     <div class="who mono"><b>alei@katy</b>:~/case-files$</div>
-    <nav aria-label="Sections">
-      <a href="#cases">Cases</a>
+    <nav aria-label="Site">
+      <a href="#build">Cases</a>
       <a href="#contact">Contact</a>
-      <button class="term-btn" type="button" id="openTerm" aria-controls="term">open terminal <kbd>~</kbd></button>
+      <button class="term-btn" type="button" id="openTerm" aria-controls="term" aria-expanded="false">terminal <kbd>~</kbd></button>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap hero">
+  <div class="wrap hero" id="top">
     <div class="watermark" aria-hidden="true" lang="ar" dir="rtl">علي سابك</div>
     <p class="eyebrow" aria-hidden="true"><b>$</b> cat profile<span class="cur"></span></p>
     <h1>Alei Sabek</h1>
     <p class="lead">
-      <strong>Cybersecurity student at the University of Houston–Downtown</strong>, preparing for CompTIA Security+.
-      I build hands-on security labs, contribute to a live bilingual nonprofit website, and write up each project as a case file.
+      <strong>Cybersecurity student at the University of Houston–Downtown</strong>, sitting CompTIA Security+ in January.
+      Four case files, one habit: I <strong>build</strong> tools to learn, <strong>ship</strong> for real users, <strong>prove</strong> claims before trusting them, and <strong>operate</strong> work that runs every day.
     </p>
     <dl class="fields">
       <div class="field"><dt>Status</dt><dd class="pill">Open to work</dd></div>
       <div class="field"><dt>Target</dt><dd>IT support · NOC · SOC, building toward cloud security</dd></div>
       <div class="field"><dt>Location</dt><dd>Katy / Houston, TX</dd></div>
-      <div class="field"><dt>Studying for</dt><dd>CompTIA Security+ (SY0-701)</dd></div>
+      <div class="field"><dt>Exam</dt><dd>CompTIA Security+ (SY0-801), Jan 2027</dd></div>
     </dl>
+    <ol class="route" aria-label="The four case files">
+      <li><a href="#build"><span class="k">Build</span><span class="n">SkillQuest study and lab app</span></a></li>
+      <li><a href="#ship"><span class="k">Ship</span><span class="n">Bilingual nonprofit website</span></a></li>
+      <li><a href="#prove"><span class="k">Prove</span><span class="n">Trading research lab</span></a></li>
+      <li><a href="#operate"><span class="k">Operate</span><span class="n">Port garage operations</span></a></li>
+    </ol>
     <div class="actions">
-      <a class="btn primary" href="https://www.linkedin.com/in/aleisabek">Message me on LinkedIn</a>
-      <a class="btn" href="#cases">Read the case files</a>
+      <a class="btn primary" href="#build">Start at 01: Build</a>
+      <a class="btn" href="https://www.linkedin.com/in/aleisabek">Message me on LinkedIn</a>
     </div>
     <div class="toolbox" role="group" aria-label="Skills">
       <div><span class="tk">Systems</span>Linux CLI · Bash · Windows and Linux troubleshooting · networking fundamentals · Docker</div>
       <div><span class="tk">Security</span>IAM and least privilege · log analysis · SSH hardening · secrets handling · vulnerability triage (CVSS, KEV)</div>
-      <div><span class="tk">Code</span>Python · JavaScript / TypeScript · SQL · Git · automated testing</div>
+      <div><span class="tk">Code</span>Python · JavaScript / TypeScript · React · SQL · Git · automated testing</div>
     </div>
   </div>
 
-  <section id="cases">
-    <div class="wrap">
-      <p class="label">Case index</p>
-      <h2>Selected work</h2>
-      <p class="sub">Ordered by relevance to IT and security roles.</p>
-      <div class="index">
-        <a class="row" href="#case-001">
-          <span class="id">CASE-001</span>
-          <span class="t"><span class="tt">SkillQuest: security study and lab platform</span><span class="d">Lessons from Linux to cloud and offensive security, plus hands-on labs graded on the result</span></span>
-          <span class="st ok">COMPLETE</span>
-        </a>
-        <a class="row" href="#case-002">
-          <span class="id">CASE-002</span>
-          <span class="t"><span class="tt">Bilingual nonprofit website</span><span class="d">Arab American Cultural and Community Center · four merged features, live in English and Arabic</span></span>
-          <span class="st ok">COMPLETE</span>
-        </a>
-        <a class="row" href="#case-003">
-          <span class="id">CASE-003</span>
-          <span class="t"><span class="tt">Trading strategy research lab</span><span class="d">Pre-registered backtests in an offline sandbox. No strategy beat buy-and-hold, so no money was risked</span></span>
-          <span class="st ok">COMPLETE</span>
-        </a>
-        <a class="row" href="#case-004">
-          <span class="id">CASE-004</span>
-          <span class="t"><span class="tt">Port garage operations</span><span class="d">Garage operations manager, 2023–2024 · 4-person crew, about 50 vehicles a week to and from the port</span></span>
-          <span class="st ok">COMPLETE</span>
-        </a>
-      </div>
-    </div>
-  </section>
+  <div class="walk">
+    <nav class="rail" aria-label="Case walk">
+      <ol>
+        <li><a href="#build"><span class="num">01</span><span class="word">Build</span></a></li>
+        <li><a href="#ship"><span class="num">02</span><span class="word">Ship</span></a></li>
+        <li><a href="#prove"><span class="num">03</span><span class="word">Prove</span></a></li>
+        <li><a href="#operate"><span class="num">04</span><span class="word">Operate</span></a></li>
+        <li><a href="#contact"><span class="num">05</span><span class="word">Talk</span></a></li>
+      </ol>
+    </nav>
 
-  <section id="case-files" aria-label="Case files">
-    <div class="wrap">
-      <article class="case reveal" id="case-001">
-        <div class="case-head">
-          <h3><span class="no">CASE-001</span>SkillQuest</h3>
-          <span class="mono">Oct 2026 · <span class="st ok">COMPLETE</span></span>
-        </div>
-        <dl class="case-meta">
-          <div class="field"><dt>Type</dt><dd>Personal build, with AI assistance</dd></div>
-          <div class="field"><dt>Stack</dt><dd>JavaScript · Python · Bash · WSL</dd></div>
-          <div class="field"><dt>Covers</dt><dd>Linux, networking, security, cloud, offensive concepts</dd></div>
-          <div class="field"><dt>Code</dt><dd><a href="https://github.com/aleisabek/skillquest">GitHub repo</a><br><a href="https://github.com/aleisabek/skillquest/actions/workflows/test.yml"><img src="https://github.com/aleisabek/skillquest/actions/workflows/test.yml/badge.svg" alt="SkillQuest tests: status" height="20" style="margin-top:6px;vertical-align:middle"></a></dd></div>
-        </dl>
-        <div class="case-body">
-          <div class="block">
-            <h4>The problem</h4>
-            <p>Fixed question banks get memorized, and a quiz score doesn't show whether you can fix a broken system. I wanted daily practice that builds job skills and measures them honestly.</p>
+    <section class="chapter" id="build" aria-labelledby="case-001">
+      <div class="wrap">
+        <p class="beat" aria-hidden="true"><b>01</b> Build</p>
+        <article class="case">
+          <div class="case-head">
+            <h2 id="case-001"><span class="no">CASE-001</span>SkillQuest</h2>
+            <span class="mono">Oct 2026 – now · <span class="st live">ACTIVE</span></span>
           </div>
-
-          <div class="block">
-            <h4>What I built</h4>
-            <ol class="decisions">
-              <li><strong>A path from foundations to specialization.</strong><span>Short lessons start with Linux, networking, security and IT support, then open into cloud and offensive security once the basics are solid.</span></li>
-              <li><strong>Questions that can't be memorized.</strong><span>Subnetting, permissions, IAM policy and firewall problems are generated fresh each time, with answers computed rather than stored.</span></li>
-              <li><strong>Labs graded on the result.</strong><span>Break-and-fix labs on a live Linux system. Security scenarios include containing a leaked cloud key traced through audit logs, cutting an over-permissive IAM policy to least privilege, hardening SSH without locking out a user, purging a leaked secret from Git history, and turning scan findings into a prioritized client report.</span></li>
-              <li><strong>Progress that reflects what's retained.</strong><span>Scores fade without review and guesses count for little, so the numbers show what I can still do, not how much time I spent.</span></li>
-            </ol>
-          </div>
-
-          <div class="block">
-            <h4>Outcome</h4>
-            <div class="evidence">
-              <div class="ev"><b>Secure and still working</b><span>A lab passes only when the fix closes the hole and the service still runs. Insecure and over-restrictive fixes are rejected.</span></div>
-              <div class="ev"><b>Workplace practice</b><span>Help desk tickets, a Linux terminal, a SQL console with a working database, and Security+ and Network+ practice exams.</span></div>
-              <div class="ev"><b>Public output</b><span>My <a href="https://aleisabek.github.io/Linux-Cheat-sheet/">Linux &amp; Bandit flashcards</a> are generated from SkillQuest and published on GitHub Pages.</span></div>
+          <dl class="case-meta">
+            <div class="field"><dt>Type</dt><dd>Personal build, with AI assistance</dd></div>
+            <div class="field"><dt>Stack</dt><dd>React 19 · Vite · TypeScript</dd></div>
+            <div class="field"><dt>Editions</dt><dd>Stable and Beta</dd></div>
+            <div class="field"><dt>Runs</dt><dd>Fully offline, one file</dd></div>
+          </dl>
+          <div class="case-body">
+            <div class="block">
+              <h3>The problem</h3>
+              <p>Fixed question banks get memorized, and a quiz score doesn't show whether you can fix a broken system. I wanted daily practice that builds job skills and measures them honestly.</p>
+            </div>
+            <div class="block">
+              <h3>What I built</h3>
+              <ol class="decisions">
+                <li><strong>Review that adapts to memory.</strong><span>A spaced-repetition engine brings each topic back just before it would be forgotten, so study time goes to what is slipping.</span></li>
+                <li><strong>Questions that can't be memorized.</strong><span>Subnetting, permissions, IAM policy and firewall problems are generated fresh each time, with answers computed rather than stored.</span></li>
+                <li><strong>Labs graded on the result.</strong><span>A terminal lab and a permissions lab check the state of the system, not the commands typed. A fix passes only when it closes the hole and the service still runs.</span></li>
+                <li><strong>Offline and on two devices.</strong><span>The whole app ships as a single offline file. Progress moves between two devices through a sync file, with no account and no server.</span></li>
+              </ol>
+            </div>
+            <div class="block">
+              <h3>Outcome</h3>
+              <div class="evidence">
+                <div class="ev"><b>Secure and still working</b><span>Insecure fixes and over-restrictive fixes are both rejected.</span></div>
+                <div class="ev"><b>Two editions</b><span>New features land in Beta first; Stable only gets what has held up in daily use.</span></div>
+                <div class="ev"><b>Public output</b><span>My <a href="https://aleisabek.github.io/Linux-Cheat-sheet/">Linux &amp; Bandit flashcards</a> are generated from SkillQuest and published on GitHub Pages.</span></div>
+              </div>
+            </div>
+            <div class="block">
+              <h3>How it was built</h3>
+              <p class="credit">Built with AI assistance (Claude): I designed the lessons and labs, tested them, and decided what shipped. It's my daily Security+ study system. A walkthrough is available on request.</p>
             </div>
           </div>
+        </article>
+        <a class="handoff" href="#ship">
+          <span><span class="to">Next · 02 Ship</span><br><span class="why">Building for myself taught me the tools. The next case is the same work for real users who depend on it.</span></span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
 
-          <div class="block">
-            <h4>How it was built</h4>
-            <p class="credit">Built with AI assistance (Claude): I designed the lessons and labs, tested them, and decided what shipped. It's my daily study system. Every push runs the full test suite in GitHub Actions, including each lab end to end on a fresh Ubuntu machine.</p>
+    <section class="chapter" id="ship" aria-labelledby="case-002">
+      <div class="wrap">
+        <p class="beat" aria-hidden="true"><b>02</b> Ship</p>
+        <article class="case">
+          <div class="case-head">
+            <h2 id="case-002"><span class="no">CASE-002</span>Bilingual nonprofit website</h2>
+            <span class="mono">Aug 2026 · <span class="st ok">COMPLETE</span></span>
           </div>
+          <dl class="case-meta">
+            <div class="field"><dt>Org</dt><dd>Arab American Cultural and Community Center, Houston</dd></div>
+            <div class="field"><dt>Stack</dt><dd>React · TypeScript · Sanity CMS</dd></div>
+            <div class="field"><dt>Languages</dt><dd>English and Arabic</dd></div>
+            <div class="field"><dt>Live</dt><dd><a href="https://acchouston.org/">acchouston.org</a></dd></div>
+          </dl>
+          <div class="case-body">
+            <div class="block">
+              <h3>The problem</h3>
+              <p>A community center serving English and Arabic speakers needed its production website to work in both languages. Arabic versions of existing content had to be created, and every change had to reach the live site without disrupting the people who rely on it.</p>
+            </div>
+            <div class="block">
+              <h3>What I shipped</h3>
+              <ol class="decisions">
+                <li><strong>Accessible, responsive navigation.</strong><span>Works across screen sizes, by keyboard, and with screen readers.</span></li>
+                <li><strong>Reusable member components.</strong><span>One set of components shows the organization's members on every page that needs them, including the committee section in English and Arabic.</span></li>
+                <li><strong>A reviewed translation workflow.</strong><span>English content in the CMS is machine-translated into Arabic drafts. Guards keep every translation a draft until a person approves it.</span></li>
+              </ol>
+            </div>
+            <div class="block">
+              <h3>Outcome</h3>
+              <p>All four merged pull requests are live on acchouston.org after automated and in-browser testing. Machine translations stay drafts until a person approves them, the same change control production IT relies on.</p>
+            </div>
+          </div>
+        </article>
+        <a class="handoff" href="#prove">
+          <span><span class="to">Next · 03 Prove</span><br><span class="why">Shipping means trusting what you release. The next case is about not trusting a result until it has been tested.</span></span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="chapter" id="prove" aria-labelledby="case-003">
+      <div class="wrap">
+        <p class="beat" aria-hidden="true"><b>03</b> Prove</p>
+        <article class="case">
+          <div class="case-head">
+            <h2 id="case-003"><span class="no">CASE-003</span>Trading strategy research lab</h2>
+            <span class="mono">Oct 2026 · <span class="st ok">COMPLETE</span></span>
+          </div>
+          <dl class="case-meta">
+            <div class="field"><dt>Type</dt><dd>Personal research</dd></div>
+            <div class="field"><dt>Stack</dt><dd>Python · Docker</dd></div>
+            <div class="field"><dt>Method</dt><dd>Pre-registered, out-of-sample tests</dd></div>
+            <div class="field"><dt>Source</dt><dd>Private · walkthrough on request</dd></div>
+          </dl>
+          <div class="case-body">
+            <div class="block">
+              <h3>The problem</h3>
+              <p>Backtesting makes it easy to fool yourself: adjust the rules until the past looks good and you've measured luck, not an edge. The goal was to find out whether any strategy held up before real money was at risk.</p>
+            </div>
+            <div class="block">
+              <h3>What I built</h3>
+              <ol class="decisions">
+                <li><strong>Rules before results.</strong><span>The evaluation protocol was fixed and reviewed before any strategy ran. The most recent data stayed sealed until candidates were frozen, and every test was checked on a period it had never seen.</span></li>
+                <li><strong>An audit trail.</strong><span>Every decision is logged with a date and reason. Changing a frozen rule requires a new, dated version.</span></li>
+                <li><strong>Safe by default.</strong><span>The lab runs offline with no API keys or account access, and live trading is blocked in configuration. A preflight check catches secrets committed to Git, and outside code is quarantined until it has been reviewed.</span></li>
+                <li><strong>Loss limits.</strong><span>Paper trading stops opening new positions for the week after a 3% weekly loss.</span></li>
+              </ol>
+            </div>
+            <div class="block">
+              <h3>Outcome</h3>
+              <ul class="results">
+                <li>No strategy beat simply buying and holding, so no money was put at risk.</li>
+                <li>A breakout strategy was profitable but trailed buy-and-hold, and was retired.</li>
+                <li>Two outside strategy ideas were tested and failed; an exploratory futures model was wiped out in every simulated scenario.</li>
+                <li>Findings were reported in plain language to a non-technical stakeholder.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h3>How it was built</h3>
+              <p class="credit">I owned the project: I set the goals, approved every decision and rule change, and wrote the reports. The code was written by AI coding agents (Codex and Claude) through pull requests I reviewed and approved.</p>
+            </div>
+          </div>
+        </article>
+        <a class="handoff" href="#operate">
+          <span><span class="to">Next · 04 Operate</span><br><span class="why">Proof is a one-time check. The last case is the daily version: keeping real work moving, on schedule, every day.</span></span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="chapter" id="operate" aria-labelledby="case-004">
+      <div class="wrap">
+        <p class="beat" aria-hidden="true"><b>04</b> Operate</p>
+        <article class="case">
+          <div class="case-head">
+            <h2 id="case-004"><span class="no">CASE-004</span>Port garage operations</h2>
+            <span class="mono">2023–2024 · <span class="st ok">COMPLETE</span></span>
+          </div>
+          <dl class="case-meta">
+            <div class="field"><dt>Role</dt><dd>Garage operations manager</dd></div>
+            <div class="field"><dt>Company</dt><dd>Sabek Carriers, Houston</dd></div>
+            <div class="field"><dt>Team</dt><dd>4-person crew</dd></div>
+            <div class="field"><dt>Volume</dt><dd>About 50 vehicles a week</dd></div>
+          </dl>
+          <div class="case-body">
+            <div class="block">
+              <h3>The problem</h3>
+              <p>Vehicles moved to and from the port every day, and with a crew of four, one delay pushed back the rest of the schedule.</p>
+            </div>
+            <div class="block">
+              <h3>What I did</h3>
+              <ol class="decisions">
+                <li><strong>Dispatched the crew.</strong><span>Assigned each day's work and kept the team on schedule.</span></li>
+                <li><strong>Tracked every vehicle.</strong><span>Kept a running record of arrivals from and departures to the port.</span></li>
+                <li><strong>Cleared blockers.</strong><span>Resolved scheduling and workflow problems as they came up so vehicles kept moving.</span></li>
+              </ol>
+            </div>
+            <div class="block">
+              <h3>What transfers to IT</h3>
+              <p>A help desk or NOC queue runs the same way: triage what comes in, dispatch it to the right person, track it to closure, and leave handoffs the next shift can trust.</p>
+            </div>
+          </div>
+        </article>
+        <a class="handoff" href="#contact">
+          <span><span class="to">Next · 05 Talk</span><br><span class="why">Build, ship, prove, operate. If your team needs that loop on a help desk, NOC or SOC shift, let's talk.</span></span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="chapter contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <p class="beat" aria-hidden="true"><b>05</b> Talk</p>
+        <h2 id="contact-h">Let's talk</h2>
+        <p class="sub">LinkedIn is the fastest way to reach me. I work in English and Arabic.</p>
+        <ul class="tally" aria-label="What you just walked through">
+          <li><b>01</b> built</li><li><b>02</b> shipped</li><li><b>03</b> proved</li><li><b>04</b> operated</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://www.linkedin.com/in/aleisabek">LinkedIn</a>
+          <a class="btn" href="https://github.com/aleisabek">GitHub</a>
         </div>
-      </article>
-
-      <article class="case reveal" id="case-002">
-        <div class="case-head">
-          <h3><span class="no">CASE-002</span>Bilingual nonprofit website</h3>
-          <span class="mono">Aug 2026 · <span class="st ok">COMPLETE</span></span>
-        </div>
-        <dl class="case-meta">
-          <div class="field"><dt>Org</dt><dd>Arab American Cultural and Community Center, Houston</dd></div>
-          <div class="field"><dt>Stack</dt><dd>React · TypeScript · Sanity CMS</dd></div>
-          <div class="field"><dt>Languages</dt><dd>English and Arabic</dd></div>
-          <div class="field"><dt>Live</dt><dd><a href="https://acchouston.org/">acchouston.org</a></dd></div>
-        </dl>
-        <div class="case-body">
-          <div class="block">
-            <h4>The problem</h4>
-            <p>A community center serving English and Arabic speakers needed its production website to work in both languages. Arabic versions of existing content had to be created, and every change had to reach the live site without disrupting the people who rely on it.</p>
-          </div>
-          <div class="block">
-            <h4>What I shipped</h4>
-            <ol class="decisions">
-              <li><strong>Accessible, responsive navigation.</strong><span>Works across screen sizes, by keyboard, and with screen readers.</span></li>
-              <li><strong>Reusable member components.</strong><span>One set of components shows the organization's members on every page that needs them, including the committee section in English and Arabic.</span></li>
-              <li><strong>A reviewed translation workflow.</strong><span>English content in the CMS is machine-translated into Arabic drafts. Guards keep every translation a draft until a person approves it.</span></li>
-            </ol>
-          </div>
-          <div class="block">
-            <h4>Outcome</h4>
-            <p>All four merged pull requests are live on acchouston.org after automated and in-browser testing. Machine translations stay drafts until a person approves them, the same change control production IT relies on.</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="case reveal" id="case-003">
-        <div class="case-head">
-          <h3><span class="no">CASE-003</span>Trading strategy research lab</h3>
-          <span class="mono">Oct 2026 · <span class="st ok">COMPLETE</span></span>
-        </div>
-        <dl class="case-meta">
-          <div class="field"><dt>Type</dt><dd>Personal research</dd></div>
-          <div class="field"><dt>Stack</dt><dd>Python · Docker</dd></div>
-          <div class="field"><dt>Method</dt><dd>Pre-registered, out-of-sample tests</dd></div>
-          <div class="field"><dt>Source</dt><dd>Private · walkthrough on request</dd></div>
-        </dl>
-        <div class="case-body">
-          <div class="block">
-            <h4>The problem</h4>
-            <p>Backtesting makes it easy to fool yourself: adjust the rules until the past looks good and you've measured luck, not an edge. The goal was to find out whether any strategy held up before real money was at risk.</p>
-          </div>
-
-          <div class="block">
-            <h4>What I built</h4>
-            <ol class="decisions">
-              <li><strong>Rules before results.</strong><span>The evaluation protocol was fixed and reviewed before any strategy ran. The most recent data stayed sealed until candidates were frozen, and every test was checked on a period it had never seen.</span></li>
-              <li><strong>An audit trail.</strong><span>Every decision is logged with a date and reason. Changing a frozen rule requires a new, dated version.</span></li>
-              <li><strong>Safe by default.</strong><span>The lab runs offline with no API keys or account access, and live trading is blocked in configuration. A preflight check catches secrets committed to Git, and outside code is quarantined until it has been reviewed.</span></li>
-              <li><strong>Loss limits.</strong><span>Paper trading stops opening new positions for the week after a 3% weekly loss.</span></li>
-            </ol>
-          </div>
-
-          <div class="block">
-            <h4>Outcome</h4>
-            <ul class="results">
-              <li>No strategy beat simply buying and holding, so no money was put at risk.</li>
-              <li>A breakout strategy was profitable but trailed buy-and-hold, and was retired.</li>
-              <li>Two outside strategy ideas were tested and failed; an exploratory futures model was wiped out in every simulated scenario.</li>
-              <li>Findings were reported in plain language to a non-technical stakeholder.</li>
-            </ul>
-          </div>
-
-          <div class="block">
-            <h4>How it was built</h4>
-            <p class="credit">I owned the project: I set the goals, approved every decision and rule change, and wrote the reports. The code was written by AI coding agents (Codex and Claude) through pull requests I reviewed and approved.</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="case reveal" id="case-004">
-        <div class="case-head">
-          <h3><span class="no">CASE-004</span>Port garage operations</h3>
-          <span class="mono">2023–2024 · <span class="st ok">COMPLETE</span></span>
-        </div>
-        <dl class="case-meta">
-          <div class="field"><dt>Role</dt><dd>Garage operations manager</dd></div>
-          <div class="field"><dt>Company</dt><dd>Sabek Carriers, Houston</dd></div>
-          <div class="field"><dt>Team</dt><dd>4-person crew</dd></div>
-          <div class="field"><dt>Volume</dt><dd>About 50 vehicles a week</dd></div>
-        </dl>
-        <div class="case-body">
-          <div class="block">
-            <h4>The problem</h4>
-            <p>Vehicles moved to and from the port every day, and with a crew of four, one delay pushed back the rest of the schedule.</p>
-          </div>
-          <div class="block">
-            <h4>What I did</h4>
-            <ol class="decisions">
-              <li><strong>Dispatched the crew.</strong><span>Assigned each day's work and kept the team on schedule.</span></li>
-              <li><strong>Tracked every vehicle.</strong><span>Kept a running record of arrivals from and departures to the port.</span></li>
-              <li><strong>Cleared blockers.</strong><span>Resolved scheduling and workflow problems as they came up so vehicles kept moving.</span></li>
-            </ol>
-          </div>
-          <div class="block">
-            <h4>What transfers to IT</h4>
-            <p>A help desk or NOC queue runs the same way: triage what comes in, dispatch it to the right person, track it to closure, and leave handoffs the next shift can trust.</p>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-<section id="contact">
-  <div class="wrap">
-    <p class="label">Contact</p>
-    <h2>Let's talk</h2>
-    <p class="sub">LinkedIn is the fastest way to reach me. I work in English and Arabic.</p>
-    <div class="actions">
-      <a class="btn primary" href="https://www.linkedin.com/in/aleisabek">LinkedIn</a>
-      <a class="btn" href="https://github.com/aleisabek">GitHub</a>
-    </div>
+        <a class="back" href="#top">↑ back to the start</a>
+      </div>
+    </section>
   </div>
-</section>
 </main>
+
+<footer>
+  <div class="wrap">Updated December 2026 · static site, no tracking</div>
+</footer>
 
 <div class="term" id="term" role="dialog" aria-label="Terminal" hidden>
   <div class="term-top"><span>alei@katy · type help</span><button type="button" id="closeTerm">close (esc)</button></div>
@@ -462,21 +534,29 @@
 
 <script>
 (function () {
-  /* fade each case in once; without IntersectionObserver everything simply shows */
-  var items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
+  /* The rail: mark the case in view as the current step, and remember every case already read.
+     Without IntersectionObserver the rail is still a working set of links. */
+  var links = {};
+  document.querySelectorAll('.rail a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if (!('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  items.forEach(function (el) { io.observe(el); });
-  /* a direct link like #case-003 shows its case right away */
-  var t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.classList.contains('reveal')) t.classList.add('in');
+    entries.forEach(function (en) {
+      var a = links[en.target.id]; if (!a) return;
+      if (en.isIntersecting) {
+        Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
+        a.setAttribute('aria-current', 'step');
+        a.classList.add('seen');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
 })();
 </script>
 <script>
 (function () {
   var term = document.getElementById('term'), out = document.getElementById('termOut'),
-      input = document.getElementById('termIn'), opened = false;
+      input = document.getElementById('termIn'), btn = document.getElementById('openTerm'),
+      closeBtn = document.getElementById('closeTerm'), opened = false;
 
   function esc(s) { return s.replace(/[&<>]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
   function print(html) { out.insertAdjacentHTML('beforeend', html + '\n'); out.scrollTop = out.scrollHeight; }
@@ -491,25 +571,25 @@
         '  <span class="a">contact</span>       how to reach me\n' +
         '  <span class="a">clear</span>, <span class="a">exit</span>';
     },
-    whoami: function () { return 'alei sabek: cybersecurity student (UHD), preparing for Security+. looking for IT support, NOC or SOC work in Houston, building toward cloud security.'; },
+    whoami: function () { return 'alei sabek: cybersecurity student (UHD), sitting security+ (SY0-801) in january. looking for IT support, NOC or SOC work in Houston, building toward cloud security.'; },
     ls: function () {
-      return '<span class="a">case-001</span>  skillquest            COMPLETE\n' +
-             '<span class="a">case-002</span>  nonprofit-website     COMPLETE\n' +
-             '<span class="a">case-003</span>  trading-research-lab  COMPLETE\n' +
-             '<span class="a">case-004</span>  port-garage-ops       COMPLETE';
+      return '<span class="a">case-001</span>  build    skillquest            ACTIVE\n' +
+             '<span class="a">case-002</span>  ship     nonprofit-website     COMPLETE\n' +
+             '<span class="a">case-003</span>  prove    trading-research-lab  COMPLETE\n' +
+             '<span class="a">case-004</span>  operate  port-garage-ops       COMPLETE';
     },
     skills: function () {
       return 'systems   linux cli, bash, windows + linux troubleshooting, networking fundamentals, docker\n' +
              'security  iam + least privilege, log analysis, ssh hardening, secrets handling, vulnerability triage\n' +
-             'code      python, javascript/typescript, sql, git, automated testing';
+             'code      python, javascript/typescript, react, sql, git, automated testing';
     },
     contact: function () { return 'linkedin: <a href="https://www.linkedin.com/in/aleisabek" style="color:inherit">linkedin.com/in/aleisabek</a>\ngithub:   <a href="https://github.com/aleisabek" style="color:inherit">github.com/aleisabek</a>'; }
   };
   var cases = {
-    '001': 'case-001  skillquest  [COMPLETE]\nproblem   question banks get memorized; scores don\'t prove skill\nbuilt     path-based lessons, generated questions, labs graded on results\noutcome   labs pass only when the fix is secure and still works\n<a href="#case-001" class="dim">full file: CASE-001</a>',
-    '002': 'case-002  bilingual nonprofit website  [COMPLETE]\nfour merged features, live in production (react/typescript + sanity cms):\naccessible nav, member components, bilingual committee section,\nreviewed english-to-arabic draft workflow.\n<a href="https://acchouston.org/" style="color:inherit">acchouston.org</a>',
-    '003': 'case-003  trading strategy research lab  [COMPLETE]\nrule      fix the test rules before seeing results\nsafety    offline, no api keys, live trading blocked, secrets check\noutcome   nothing beat buy-and-hold, so no money was risked\n<a href="#case-003" class="dim">full file: CASE-003</a>',
-    '004': 'case-004  port garage operations  [COMPLETE]\n4-person crew, ~50 vehicles a week to and from the port.\ntransfers to IT: triage, dispatch, track, hand off.'
+    '001': 'case-001  build · skillquest  [ACTIVE]\nproblem   question banks get memorized; scores don\'t prove skill\nbuilt     spaced repetition, generated questions, labs graded on results\nruns      offline, one file, two-device sync\n<a href="#build" class="dim">full file: 01 build</a>',
+    '002': 'case-002  ship · bilingual nonprofit website  [COMPLETE]\nfour merged features, live in production (react/typescript + sanity cms):\naccessible nav, member components, bilingual committee section,\nreviewed english-to-arabic draft workflow.\n<a href="https://acchouston.org/" style="color:inherit">acchouston.org</a>',
+    '003': 'case-003  prove · trading strategy research lab  [COMPLETE]\nrule      fix the test rules before seeing results\nsafety    offline, no api keys, live trading blocked, secrets check\noutcome   nothing beat buy-and-hold, so no money was risked\n<a href="#prove" class="dim">full file: 03 prove</a>',
+    '004': 'case-004  operate · port garage operations  [COMPLETE]\n4-person crew, ~50 vehicles a week to and from the port.\ntransfers to IT: triage, dispatch, track, hand off.'
   };
 
   function run(line) {
@@ -527,21 +607,27 @@
   }
 
   function open() {
-    term.hidden = false;
+    term.hidden = false; btn.setAttribute('aria-expanded', 'true');
     if (!opened) { opened = true; print('<span class="dim">case-files terminal · type</span> <span class="a">help</span>'); }
     input.focus();
   }
-  function close() { term.hidden = true; document.getElementById('openTerm').focus(); }
+  function close() { term.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
 
-  document.getElementById('openTerm').addEventListener('click', open);
-  document.getElementById('closeTerm').addEventListener('click', close);
+  btn.addEventListener('click', function () { term.hidden ? open() : close(); });
+  closeBtn.addEventListener('click', close);
   document.getElementById('termForm').addEventListener('submit', function (e) { e.preventDefault(); run(input.value); input.value = ''; });
+  /* keep Tab inside the open terminal: input <-> close button */
+  term.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var first = closeBtn, last = input;
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   document.addEventListener('keydown', function (e) {
     var typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
     if ((e.key === '`' || e.key === '~') && !typing) { e.preventDefault(); term.hidden ? open() : close(); }
     else if (e.key === 'Escape' && !term.hidden) close();
   });
-
 })();
 </script>
 </body>
